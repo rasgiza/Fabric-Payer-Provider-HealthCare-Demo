@@ -3,7 +3,8 @@
 **Effective Date:** Measurement Year 2025  
 **Applicable Plans:** All commercial (PAY001-005, PAY009), Medicare Advantage (PAY006/007), Medicaid (PAY008)  
 **NCQA HEDIS Version:** MY 2025  
-**Approved By:** Chief Quality Officer, VP Population Health
+**Status:** Synthetic demo reference; not approved clinical or reporting policy
+**Clinical approval:** Not obtained; historical examples require current specification review
 
 ---
 
@@ -194,33 +195,22 @@ HEDIS (Healthcare Effectiveness Data and Information Set), developed and maintai
 
 **Facilities tracked:** FAC001, FAC003, FAC006, FAC008 (facilities with ED capability)
 
-## 7. Medication Adherence Measures (Medicare Stars — Triple Weighted!)
+## 7. Medication Coverage: Separate Demo Analytics from Formal Measures
 
-These measures are **triple-weighted** in CMS Star Ratings (per CMS Medicare Part C & D Star Ratings Technical Notes, October 2024), meaning they have **3× the impact** on a plan's overall Star Rating. Improving a half-star on these measures alone can generate **millions in CMS quality bonus payments**. Adherence is measured using **Proportion of Days Covered (PDC)** per NCQA HEDIS Medication Adherence specifications.
+The Gold PDC calculation is simplified patient/medication analytics, not a
+certified HEDIS or CMS measure. Check the exact specification, population,
+medication set, exclusions, and measurement year before formal reporting.
+Do not equate an individual coverage category with plan stars or bonus payments.
 
-### 7.1 Three Adherence Measures
-| Measure | Drug Class | Medications at Lakeside | PDC Target |
-|---------|-----------|----------------------|-----------|
-| Diabetes Medication Adherence | Biguanide, SU, Insulin | Metformin (860974), Glipizide (311040), Insulin Glargine (1373463) | ≥ 80% |
-| RAS Antagonist Adherence | ACE Inhibitor, ARB | Lisinopril (314076), Losartan (310798) | ≥ 80% |
-| Statin Adherence | Statin | Atorvastatin (200031) | ≥ 80% |
+See `Medication_Adherence_PDC_Standards.md` for the actual calculation and
+`Medication_Adherence_Review_Workflow.md` for proposed human-reviewed follow-up.
+Coverage alone does not mandate an outreach deadline, medication change,
+specialty referral, or program enrollment.
 
-### 7.2 Adherence Improvement Strategies
-| Strategy | Implementation | Impact |
-|----------|---------------|--------|
-| 90-day supply | Default for chronic medications at all pharmacies | +8-12% PDC |
-| Automatic refills | Opt-in program with pharmacy partners | +5-8% PDC |
-| Medication synchronization | Align all chronic med refill dates | +3-5% PDC |
-| Pharmacist phone outreach | PDC < 70% at day 90 → pharmacist call | +10-15% PDC |
-| Home delivery | Mail-order for maintenance meds | +5-7% PDC |
-| Cost reduction | Generic-first (Tier 1), 340B pricing at eligible facilities | Remove cost barrier |
-
-### 7.3 Data Agent Queries for Adherence
-- "What is the average medication adherence rate by drug class?"
-- "Which medications have the lowest PDC?"
-- "How does medication adherence correlate with readmission rates?"
-- "Which payers have patients with the lowest adherence?"
-- "What is the adherence rate trend over the last 6 months?"
+Reconcile current medicines and refill history; ask about barriers rather than
+assuming them; coordinate with the verified pharmacist/prescriber team.
+Support: [AHRQ MATCH](https://www.ahrq.gov/patient-safety/settings/hospital/match/appendix/app-7.html).
+This demo provides no guaranteed PDC improvement or financial outcome.
 
 ## 8. HEDIS Measure Performance by Payer
 

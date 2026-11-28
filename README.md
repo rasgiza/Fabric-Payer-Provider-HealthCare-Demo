@@ -25,6 +25,7 @@ analytics, operational alerts, and AI-assisted investigation.
 | Explore the use cases | [Healthcare Use Cases](#healthcare-use-cases) | Clinical, operational, financial, quality, and population-health scenarios |
 | Add real-time operations | [Real-Time Intelligence](#optional-add-real-time-intelligence) | Eventhouse, KQL, alerts, operations agent, and RTI dashboard |
 | Add Microsoft Foundry | [Foundry and Fabric IQ](#optional-add-microsoft-foundry-and-fabric-iq) | A grounded orchestrator using Fabric IQ, Azure AI Search, and web search |
+| Demonstrate clinician-reviewed adherence follow-up | [Human-reviewed workflow](foundry_agent/README.md#human-reviewed-adherence-workflow) | Evidence-linked review, explicit ownership, and opt-in synthetic follow-up records |
 | Understand or customize the solution | [Documentation](#documentation) | Focused guides for each solution area |
 
 ## What You Get
@@ -105,7 +106,38 @@ configuration cell only when you need to change behavior.
 | `GENERATE_DATA` | `True` | Generate a fresh synthetic dataset |
 | `RUN_PIPELINE` | `True` | Run the full Bronze-to-Gold pipeline |
 | `UPLOAD_KNOWLEDGE_DOCS` | `True` | Upload healthcare knowledge documents |
+| `DEPLOY_DEMO_FOLLOWUP` | `False` | Create and select a separate synthetic care-management tracking table |
 | `DEPLOY_STREAMING` | `False` | Add the optional RTI experience |
+
+### Optional Synthetic Care-Management Tracking
+
+Set `DEPLOY_DEMO_FOLLOWUP = True` before **Run all** in a new workspace.
+After the Gold pipeline completes, Cell 7b creates and reads back
+`demo_medication_followup` in that workspace's Gold lakehouse. Cell 10 selects
+its columns in the draft and published HealthcareHLSAgent lakehouse definitions
+and adds workflow-specific routing and synthetic-provenance instructions.
+The extension does not change the clinical tables, semantic model, dashboard,
+ontology, or default deployment.
+
+This simulates a care-management tracking layer, not an EHR integration or
+automatic outreach. Nancy's example is only a proposed review; a separate
+unlinked hypothetical record demonstrates documented closure without claiming
+improved adherence or a prevented event. Existing workflow tables are never
+overwritten; rerunning Cell 7b stops with an explicit error.
+
+After SQL endpoint metadata has synchronized, open HealthcareHLSAgent and
+confirm that `demo_medication_followup` is selected. If Fabric requires source
+refresh or publication, refresh and publish in the agent editor. Test:
+
+- `Show the synthetic follow-up review for patient PAT000063. What is documented and what remains unknown?`
+- `Show the independent hypothetical closed review. Do not attribute it to a patient.`
+
+Confirm that Nancy's review is **proposed**, with unknown ownership/outreach,
+and that every result is labeled synthetic. The closed example is not Nancy's
+history. For Foundry, follow the separate
+[Foundry setup](foundry_agent/README.md): connections must target the new
+workspace's published Data Agent and guidance index. The launcher does not
+repoint an existing Foundry agent or Azure AI Search index.
 
 If GitHub is blocked by your network, fork or mirror the repository to an
 approved location and update the repository settings in the launcher.

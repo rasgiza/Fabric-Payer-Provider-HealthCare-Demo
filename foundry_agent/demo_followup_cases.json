@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "description": "Opt-in demonstration extension. Not an EHR export, actual outreach log, or clinical outcome.",
+  "cases": [
+    {
+      "case_id": "DEMO-ADH-0001",
+      "patient_id": "PAT000063",
+      "scenario": "Proposed review for Nancy White; no new clinical history or completed action is asserted.",
+      "record_origin": "synthetic_demo_extension",
+      "state": "proposed",
+      "evidence_as_of": null,
+      "current_medications_verified": false,
+      "owner_role": null,
+      "review_accepted_at": null,
+      "outreach_completed_at": null,
+      "patient_reported_barriers": null,
+      "agreed_action": null,
+      "closed_at": null,
+      "closure_evidence": null
+    },
+    {
+      "case_id": "DEMO-ADH-0002",
+      "patient_id": null,
+      "scenario": "Independent hypothetical closed review; not linked to Nancy or any Gold patient.",
+      "record_origin": "synthetic_demo_extension",
+      "state": "closed",
+      "evidence_as_of": "2026-11-20",
+      "current_medications_verified": true,
+      "owner_role": "Clinical pharmacist (fictional role)",
+      "review_accepted_at": "2026-11-21T15:00:00Z",
+      "outreach_completed_at": "2026-11-21T16:00:00Z",
+      "patient_reported_barriers": ["Hypothetical patient reports uncertainty about which medication list is current."],
+      "agreed_action": "Fictional reviewer reconciled the list with the treating team and reviewed the written list with the hypothetical patient.",
+      "closed_at": "2026-11-22T16:00:00Z",
+      "closure_evidence": "Fictional reviewer documented list reconciliation and patient teach-back. No improved PDC or prevented event is claimed."
+    }
+  ]
+}

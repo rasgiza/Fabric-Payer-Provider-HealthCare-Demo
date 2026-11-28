@@ -1,112 +1,88 @@
-# Lakeside Health System — Medication Adherence Standards (PDC and HEDIS)
+# Medication Coverage and PDC: Demo Interpretation Standard
 
-**Effective:** January 1, 2025
-**Authority:** Pharmacy Quality Alliance (PQA) measure specifications; NCQA HEDIS MY 2025 Technical Specifications
-**Applicable Programs:** All chronic medication classes; CMS Star Ratings; commercial value-based contracts
+**Document ID:** DEMO-PDC-001
+**Version:** 2026.2
+**Content reviewed:** 2026-11-28
+**Status:** Synthetic demonstration reference; not approved clinical policy
+**Maintenance owner:** Repository maintainers
+**Clinical approval:** Not obtained; local pharmacy and measure-owner review required
+**Applicability:** Interpretation of `agg_medication_adherence`, not certified quality reporting
 
----
+## 1. What the recorded values mean
 
-## 1. Why Adherence Is Measured
+PDC estimates medication availability from dispensing/supply data. It does not
+confirm ingestion, prescribing intent, current therapy, symptoms, diagnosis, or
+the reason for a coverage concern.
 
-Medication non-adherence is the single largest reversible driver of avoidable hospitalization and total cost of care. Per Cutler RL et al. (*BMJ Open*. 2018;8(1):e016982), the U.S. cost of non-adherence is estimated at **$100–$300 billion annually**, including ~125,000 deaths and 10% of hospitalizations.
+Report the returned `pdc_score`, `adherence_category`, `covered_days`,
+`days_in_period`, and `gap_days` as recorded. A historical result is not evidence
+of a current lapse. Confirm source freshness and current medication status.
 
-For Lakeside, adherence performance directly drives:
-- **CMS Star Ratings** — three triple-weighted measures (D08, D09, D10)
-- **HEDIS adherence measures** — MAH-A, MAC-A, MAD-A
-- **HRRP penalty exposure** — see `Readmission_Penalty_Program.md`
-- **Total medical expense in capitated/risk contracts**
+## 2. Actual demonstration calculation
 
-## 2. Proportion of Days Covered (PDC) — The Reference Measure
+The Gold transformation in `06b_Gold_Transform_Load_v2` groups prescriptions by
+patient and medication. Its denominator is the first-to-last fill-date span plus
+average days supplied per fill, with a 30-day fallback when the average is null.
+Coverage uses total days supplied capped at that denominator; gap days are the
+denominator minus coverage. PDC is capped at 1.
 
-PDC is the gold-standard adherence metric, endorsed by PQA, CMS, and NCQA.
+`measurement_period_start/end` are first/last fill date keys, not the complete
+supply-extended observation boundaries. Explain this distinction when dates are
+requested; do not invent a calendar-year measurement period.
 
-### 2.1 Definition
+This simplified aggregate does not establish distinct-day coverage after
+overlapping fills, class-level switching, inpatient supply adjustments, measure
+exclusions, or enrollment rules. Do not call it HEDIS-compliant, CMS-certified,
+or equivalent to a production PQA measure implementation.
 
-```
-PDC = (Number of days in the measurement period covered by ≥ 1 fill of the target medication)
-      ÷ (Number of days in the measurement period)
-```
+The demo labels are descriptive analytics buckets:
+- Adherent: PDC at least 0.80.
+- Partially Adherent: PDC at least 0.50 and below 0.80.
+- Non-Adherent: PDC below 0.50.
 
-The measurement period typically begins on the **first fill date** of the target medication within the year and ends on the **last day of the measurement year** (or end of enrollment).
+These labels do not establish clinical severity, urgency, mandatory intervention,
+specialty ownership, program eligibility, or financial consequences.
 
-Per PQA *PDC Specifications v9.0* (PQA, 2024):
-- Multiple fills of the **same drug class** are counted toward a single PDC for that class
-- Days of supply that overlap from an earlier fill are **truncated** (not double-counted)
-- Hospitalization and SNF days (where the medication is institutionally supplied) are **excluded** from both numerator and denominator
+## 3. Medication-level, not patient-calendar, reporting
 
-### 2.2 Lakeside Adherence Categories
+Show coverage and gaps per medication. If eight records each have 120 gap days,
+that is not 960 days without medication for one patient. Aggregate medication-day
+totals must not be presented as elapsed patient time or proof of simultaneous or
+consecutive gaps.
 
-These thresholds are reflected in `agg_medication_adherence.adherence_category`:
+State whether a result covers flagged records or all available records. An
+average across flagged rows is not the patient's overall adherence score.
+Describe an adherent exception separately; it does not prove which intervention
+worked or offset a concern in another record.
 
-| Category | PDC Range | Clinical Interpretation |
-|----------|-----------|------------------------|
-| **Adherent** | ≥ 0.80 | Meets PQA quality threshold |
-| **Partial** | 0.50 – 0.79 | Below threshold; intervention recommended |
-| **Non-Adherent** | < 0.50 | High clinical risk; urgent MTM required |
+## 4. Formal measure applicability
 
-The 0.80 threshold is empirically derived: Karve S et al. (*Curr Med Res Opin*. 2009;25(9):2303-2310) demonstrated that PDC ≥ 0.80 corresponds to clinically meaningful drug effect across cardiovascular, diabetes, and antihypertensive therapies.
+PQA develops adherence measures for specified therapeutic classes and
+populations. Its overview describes an 80% threshold for many measures and a 90%
+threshold for antiretroviral medication coverage. This is not a universal
+clinical threshold for every medicine.
 
-## 3. PQA Adherence Measures Tracked at Lakeside
+Before using a formal measure, confirm its current specification, drug set,
+population, measurement year, enrollment, exclusions, overlap rules, and source
+completeness. Do not equate one patient's PDC with a plan's Star Rating, claim all
+chronic medicines belong to a CMS adherence measure, or promise bonus payments.
 
-| Measure | Drug Class | Codes (RxNorm class examples) | Threshold |
-|---------|-----------|-------------------------------|-----------|
-| **PDC-RASA** | Renin-angiotensin system antagonists (ACE/ARB) | Lisinopril, Losartan | ≥ 0.80 |
-| **PDC-AH** | Antihypertensives — broader bucket | + Amlodipine, HCTZ | ≥ 0.80 |
-| **PDC-Statins** | HMG-CoA reductase inhibitors | Atorvastatin, Rosuvastatin | ≥ 0.80 |
-| **PDC-Diabetes** | Non-insulin diabetes meds | Metformin, GLP-1 RA, SGLT2i | ≥ 0.80 |
-| **PDC-Antiretrovirals** | HIV ART regimens | — | ≥ 0.90 |
-| **PDC-Antipsychotics** | Atypical antipsychotics for schizophrenia | — | ≥ 0.80 |
+Support: [PQA Measures Overview](https://pqa.memberclicks.net/assets/Measures/PQA_Measures_Overview.pdf).
+Consult the applicable current licensed specifications for implementation.
 
-## 4. NCQA HEDIS Adherence Measures (MY 2025)
+## 5. Follow-up supported by general review guidance
 
-NCQA's Medication Adherence measures align with PQA PDC for the most common chronic classes:
+Consider reconciling the current medication list and refill history, asking
+about barriers and documenting answers, and coordinating pharmacist/prescriber
+review after verifying ownership. Do not infer cost, transportation, side
+effects, or treatment complexity from a score.
 
-| HEDIS Measure | Description | Denominator | Threshold |
-|---------------|-------------|-------------|-----------|
-| **MAH-A** | Medication Adherence for Hypertension (RAS antagonists) | Members 18+ with ≥ 2 fills of an ACE/ARB/direct renin inhibitor | PDC ≥ 0.80 |
-| **MAC-A** | Medication Adherence for Cholesterol (Statins) | Members 18+ with ≥ 2 statin fills | PDC ≥ 0.80 |
-| **MAD-A** | Medication Adherence for Diabetes Medications | Members 18+ with ≥ 2 fills of non-insulin diabetes medications | PDC ≥ 0.80 |
-| **MPM** | Annual Monitoring for Patients on Persistent Medications | Members on ACE/ARB or diuretics with annual lab monitoring | NA — process measure |
-| **PCE** | Pharmacotherapy Management of COPD Exacerbation | COPD-AE patients receiving systemic corticosteroid + bronchodilator | ≥ 70% (steroid), ≥ 80% (bronchodilator) |
+Support: [AHRQ MATCH, Medication Reconciliation Appendix](https://www.ahrq.gov/patient-safety/settings/hospital/match/appendix/app-7.html),
+history collection, discrepancy resolution, and communication.
+For verified post-discharge cases only:
+[AHRQ RED, Follow-up Phone Call](https://www.ahrq.gov/patient-safety/settings/hospital/red/toolkit/redtool5.html),
+medicine review and patient understanding.
 
-## 5. CMS Star Rating Adherence Measures (Triple-Weighted)
-
-For Medicare Advantage and Part D plans, three of the most heavily weighted Star measures are adherence-based:
-
-| Star Measure | PQA Source | CY 2025 Weight |
-|-------------|-----------|---------------|
-| **D08** Medication Adherence for Diabetes Medications | PQA PDC-Diabetes | 3× |
-| **D09** Medication Adherence for Hypertension (RAS antagonists) | PQA PDC-RASA | 3× |
-| **D10** Medication Adherence for Cholesterol (Statins) | PQA PDC-Statins | 3× |
-
-A 5-percentage-point swing in any one of these can move a contract by half a Star, which translates directly into Quality Bonus Payments (QBP) under 42 CFR 422.260.
-
-## 6. Intervention Mapping by Adherence Category
-
-| Category | First-Line Intervention | Owner | Doc Reference |
-|----------|-------------------------|-------|---------------|
-| Adherent (≥ 0.80) | Reinforce; annual review | Provider | — |
-| Partial (0.50–0.79) | Pharmacist outreach + MTM CMR | Pharmacist | `Medication_Therapy_Management_Protocol.md` |
-| Non-Adherent (< 0.50) on ≥ 2 chronic meds | Enroll in **CCM** (CPT 99490) + MTM | Care coordinator | `Chronic_Care_Management_Program.md` |
-| Non-Adherent post-discharge (< 30 days) | **TCM** (CPT 99495/99496) + MTM | Provider + Pharmacist | `Transitional_Care_Management_Program.md` |
-| Non-Adherent on a HRRP-condition medication | High-priority CCM/TCM combo | Care coordinator | `Readmission_Penalty_Program.md` |
-
-## 7. Common Causes of Non-Adherence (and Where to Look)
-
-Per Brown MT & Bussell JK (*Mayo Clin Proc*. 2011;86(4):304-314) and Kvarnström K et al. (*Pharmaceutics*. 2021;13(7):1100):
-
-1. **Cost** — check `fact_prescription.patient_copay` vs. payer/plan
-2. **Pharmacy access** — check `dim_sdoh.risk_tier` and `dim_sdoh.transportation_score`
-3. **Complexity / pill burden** — check medication count per patient
-4. **Side effects** — check whether class has been switched repeatedly
-5. **Health literacy / belief** — qualitative; assessed at MTM
-6. **Forgetfulness** — addressed via 90-day fills, mail order, blister packs
-
-## 8. References
-
-1. Pharmacy Quality Alliance. *PQA Measure Specifications, Version 9.0*. PQA, 2024.
-2. National Committee for Quality Assurance. *HEDIS Measurement Year 2025 Technical Specifications for Health Plans, Volume 2*. NCQA, 2024.
-3. Centers for Medicare & Medicaid Services. *Medicare 2025 Part C and D Star Ratings Technical Notes*. CMS, October 2024.
-4. Karve S, Cleves MA, Helm M, Hudson TJ, West DS, Martin BC. Good and poor adherence: optimal cut-point for adherence measures using administrative claims data. *Curr Med Res Opin*. 2009;25(9):2303-2310.
-5. Cutler RL, Fernandez-Llimos F, Frommer M, Benrimoj C, Garcia-Cardenas V. Economic impact of medication non-adherence by disease groups: a systematic review. *BMJ Open*. 2018;8(1):e016982.
-6. Brown MT, Bussell JK. Medication adherence: WHO cares? *Mayo Clin Proc*. 2011;86(4):304-314.
+Use `Medication_Adherence_Review_Workflow.md` for proposed review, accepted
+ownership, outreach documentation, agreed follow-up, and evidence-based closure.
+No generic PDC result mandates a deadline, referral, enrollment, or treatment.

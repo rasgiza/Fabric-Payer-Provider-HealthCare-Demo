@@ -157,7 +157,15 @@ These cover:
 
 ## Knowledge Base (21 Documents)
 
-The agent has access to healthcare domain knowledge uploaded to `lh_gold_curated/Files/healthcare_knowledge/`. These documents provide clinical context, regulatory references, and operational guidelines.
+Healthcare reference documents are uploaded to `lh_gold_curated/Files/healthcare_knowledge/`.
+Foundry retrieves them through the configured Search knowledge base; uploading
+files alone does not make them patient-data tables. These are synthetic demo
+references, not approved clinical or billing policies.
+
+For adherence, use the [coverage interpretation standard](healthcare_knowledge/quality_measures/Medication_Adherence_PDC_Standards.md)
+and [human-reviewed workflow](healthcare_knowledge/clinical_guidelines/Medication_Adherence_Review_Workflow.md).
+Optional follow-up records must be explicitly loaded as a separate Gold table
+and connected to the Data Agent; see [setup and acceptance checks](foundry_agent/README.md#opt-in-synthetic-follow-up-records).
 
 ### Clinical Guidelines (5 docs)
 | Document | Content |

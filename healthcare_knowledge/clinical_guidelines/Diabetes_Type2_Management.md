@@ -3,7 +3,8 @@
 **ICD-10:** E11.9 — Type 2 diabetes mellitus without complications  
 **Related Codes:** E78.5 (Hyperlipidemia), I10 (Hypertension), N18.3 (CKD Stage 3)  
 **Effective Date:** January 1, 2025  
-**Approved By:** Chief Medical Officer, Lakeside Health System  
+**Status:** Synthetic demo reference; not approved clinical policy
+**Clinical approval:** Not obtained; disease-specific content requires local review
 **Applicable Facilities:** All Lakeside facilities (FAC001-FAC008)
 
 ---
@@ -138,25 +139,23 @@ Add one of the following based on clinical profile. Per ADA Standards of Care (E
 
 ## 8. Medication Adherence Strategies
 
-Adherence management follows NCQA HEDIS Measurement Year 2025 standards and ADA Standards of Care (ADA, *Diabetes Care* 2024;47(Suppl 1):S1-S321).
+This section is synthetic review guidance, not an approved treatment pathway.
+Confirm diagnosis, current therapy, fill history, and patient-reported concerns.
+Use `Medication_Adherence_PDC_Standards.md` for the simplified demo calculation
+and formal-measure limitations. Its categories do not establish a mandatory
+intervention or a HEDIS-certified result.
 
-### 8.1 Adherence Targets
-- **Proportion of Days Covered (PDC) ≥ 80%** for Metformin, statins, ACE/ARB — this is the NCQA HEDIS standard threshold. Patients below PDC 0.80 are classified as non-adherent per HEDIS MY 2025 methodology.
-- PDC 0.50-0.80 = Partial adherence — requires pharmacist intervention
-- PDC < 0.50 = Non-adherent — requires clinical pharmacist review and barrier assessment per ADA Section 5 (Facilitating Positive Health Behaviors)
-- Monitor via pharmacy claims data in semantic model (dim_medication + fact_prescription)
+Consider medication reconciliation, asking about access and understanding, and
+coordinating with the verified care team. Support:
+[AHRQ MATCH](https://www.ahrq.gov/patient-safety/settings/hospital/match/appendix/app-7.html).
+For a verified post-discharge case, medicine review and teach-back are described
+in [AHRQ RED](https://www.ahrq.gov/patient-safety/settings/hospital/red/toolkit/redtool5.html).
+Document answers and agreed follow-up using
+`Medication_Adherence_Review_Workflow.md`.
 
-### 8.2 Common Barriers and Interventions
-Per ADA Standards of Care Section 5 (ElSayed et al., *Diabetes Care* 2024;47(Suppl 1):S77-S110) and CMS Diabetes Self-Management Training (DSMT) guidelines:
-
-| Barrier | Evidence-Based Intervention | Source |
-|---------|-------------|--------|
-| Cost | Switch to generic, 90-day supply, manufacturer assistance programs | CMS DSMT, ADA Section 5 |
-| Side effects (Metformin GI) | Extended-release formulation, take with food, slow titration | ADA-EASD Consensus (Davies et al., 2022) |
-| Insulin fear | Diabetes educator consult, demonstration, address myths | ADA Section 5: Facilitating Positive Health Behaviors |
-| Complexity | Simplify regimen, pill organizer, pharmacy sync | NCQA HEDIS Medication Adherence measures |
-| Depression (F32.9) | Treat depression first — depression is 2-3x more common in diabetes (Anderson et al., *Diabetes Care* 2001;24:1069-1078) | ADA Section 5 |
-| Health literacy | Pictorial medication guides, teach-back method, interpreter services | AHRQ Health Literacy Universal Precautions Toolkit |
+The agent must not infer barriers, prioritize treatment of an unconfirmed
+condition, change metformin formulation or dose, or require endocrinology from
+the medication class. Clinical decisions require qualified local assessment.
 
 ## 9. Payer-Specific Considerations
 
@@ -182,7 +181,7 @@ These metrics are defined by NCQA HEDIS Measurement Year 2025 and directly impac
 | Nephropathy Screening | Annual urine albumin test | ≥ 85% | HEDIS CDC, KDIGO 2024 |
 | BP Control < 140/90 | % at target | ≥ 70% | HEDIS CBP, ACC/AHA 2017 |
 | Statin Therapy | % on statin if age 40-75 | ≥ 80% | HEDIS SPC, ACC/AHA 2018 |
-| Medication Adherence (PDC) | % with PDC ≥ 0.80 for diabetes meds | ≥ 85% | HEDIS Part D, NCQA MY 2025 |
+| Medication Coverage (demo) | Recorded PDC by medication | No certified target | See Medication_Adherence_PDC_Standards.md |
 
 ---
 

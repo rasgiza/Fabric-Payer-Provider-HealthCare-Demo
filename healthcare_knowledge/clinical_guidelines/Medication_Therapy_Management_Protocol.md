@@ -1,96 +1,91 @@
-# Lakeside Health System — Medication Therapy Management (MTM) Protocol
+# Medication Therapy Management: Demo Review Guidance
 
-**Effective Date:** January 1, 2025
-**Review Cycle:** Annual
-**Approved By:** Chief Pharmacy Officer & Chief Medical Officer, Lakeside Health System
-**Applicable Settings:** Ambulatory clinics, post-discharge follow-up, CCM/PCM enrollment
+**Document ID:** DEMO-MTM-001
+**Version:** 2026.2
+**Content reviewed:** 2026-11-28
+**Status:** Synthetic demonstration reference; not approved clinical policy
+**Maintenance owner:** Repository maintainers
+**Clinical approval:** Not obtained; local pharmacy and clinical review required
+**Applicability:** Qualified care teams reviewing recorded medication concerns
 
----
+## 1. Purpose and limits
 
-## 1. Scope and Statutory Basis
+This reference supports a human-reviewed medication investigation. It does not
+authorize treatment, assign a provider, establish urgency, enroll a patient in a
+program, or determine reimbursement. Lakeside is a fictional demonstration
+organization, not an approving hospital.
 
-This protocol governs Lakeside's Medication Therapy Management program. MTM is a Medicare Part D required service under **Section 1860D-4(c) of the Social Security Act** (42 USC 1395w-104(c)) and is also a covered benefit under most Medicare Advantage and commercial value-based contracts. CMS minimum standards for Part D MTM programs are published annually (see *2025 Medicare Part D MTM Program Standards*, CMS-4205-F).
+A recorded coverage flag is a reason to investigate, not proof that a patient
+missed doses or that a particular intervention is indicated. Verify identity,
+data freshness, active medication status, fill history, and the calculation's
+observation period before determining applicability.
 
-Lakeside extends MTM beyond Part D mandates to **all patients with PDC < 0.80 on any chronic medication class**, regardless of payer.
+## 2. Medication reconciliation and review
 
-## 2. Eligibility Triggers
+AHRQ MATCH describes obtaining a medication history from the patient and, as
+needed, caregivers, pharmacies, prior records, and clinicians; comparing lists;
+resolving unintended discrepancies with the responsible clinician; and
+communicating the reconciled list.
 
-A patient enters Lakeside MTM when **any** of the following is true:
+For care-team review:
+- Compare available prescription, OTC, supplement, and patient-reported lists.
+- Confirm what is current, discontinued, changed, or supplied elsewhere.
+- Review refill/supply information rather than treating coverage as ingestion.
+- Record discrepancies, their resolution, and unresolved questions.
 
-| Trigger | Source Field | Threshold |
-|---------|-------------|----------|
-| Non-adherent to a chronic medication | `agg_medication_adherence.adherence_category` | = 'Non-Adherent' (PDC < 0.50) |
-| Partially adherent to a chronic medication | `agg_medication_adherence.adherence_category` | = 'Partial' (PDC 0.50-0.79) AND ≥ 2 chronic conditions |
-| Discharged from inpatient/ED with high readmission risk | `fact_encounter.readmission_risk_category` | = 'High' |
-| Polypharmacy | Distinct active medications | ≥ 8 chronic medications |
-| Targeted condition + non-adherence | `dim_medication.therapeutic_area` ∈ {Cardiovascular, Diabetes, Mental Health, Respiratory} | PDC < 0.80 |
+Support: [AHRQ MATCH, Medication Reconciliation Appendix](https://www.ahrq.gov/patient-safety/settings/hospital/match/appendix/app-7.html).
+The MARQUIS2 implementation study supports structured medication-reconciliation
+quality improvement; it is not evidence that this AI demo prevented harm:
+[MARQUIS2 study](https://qualitysafety.bmj.com/content/31/4/278).
 
-## 3. Comprehensive Medication Review (CMR)
+## 3. Patient conversation and understanding
 
-A CMR is the core MTM intervention, billable under **CPT 99605** (initial, 15 min), **CPT 99606** (follow-up, 15 min), and **CPT 99607** (each additional 15 min). The CMR follows the structure recommended by the *PCMA / APhA MTM Core Elements v3.0*:
+Ask, do not infer, whether the patient obtained the medicines, understands their
+use, has concerns or possible side effects, or needs assistance with access.
+Record the patient's answers and relevant caregiver involvement. Potential cost,
+transportation, complexity, or understanding problems remain unconfirmed until
+documented; neighborhood SDOH data do not establish an individual barrier.
 
-1. **Medication review** — every prescription, OTC, supplement, and PRN
-2. **Personal medication record (PMR)** — patient-held list updated at the visit
-3. **Medication-related action plan (MAP)** — patient-facing, plain-language steps
-4. **Intervention** — provider contact, dose change, regimen simplification, deprescribing
-5. **Documentation and follow-up** — within 30 days
+AHRQ Project RED describes medicine review and teach-back during post-discharge
+follow-up. Apply that transition-specific guidance only when a qualifying
+discharge and the patient's actual care plan are available.
 
-### 3.1 Required Discussion Points
-- Reason for non-adherence: cost, side effects, complexity, forgetfulness, beliefs (per Brown MT & Bussell JK, *Mayo Clin Proc*. 2011;86(4):304-314)
-- Pharmacy access — flag pharmacy deserts via SDOH index (`dim_sdoh.risk_tier`)
-- Single-pill combinations to reduce burden (especially HTN — see `Hypertension_Management_Guidelines.md` §3.4)
-- Generic substitution opportunities (`dim_medication.is_generic`)
-- Coordination with prescribing provider — review `agg_medication_adherence` results before the visit
+Support: [AHRQ RED, Follow-up Phone Call](https://www.ahrq.gov/patient-safety/settings/hospital/red/toolkit/redtool5.html),
+medicine check and teach-back.
 
-## 4. Drug-Class-Specific Action Templates
+## 4. Pharmacist and prescriber coordination
 
-### 4.1 Cardiovascular (HF, post-MI)
-Per AHA/ACC HF Guideline (Heidenreich et al. 2022) — see `CHF_Management_Guidelines.md`:
-- If non-adherent to ACE/ARB/ARNI → assess cough, hyperkalemia, cost; consider ARB substitution
-- If non-adherent to beta blocker → assess fatigue, bradycardia, asthma; consider Metoprolol succinate ER
-- If non-adherent to SGLT2i (dapagliflozin/empagliflozin) → assess GU symptoms, cost; **do not deprescribe** without cardiology input
+After confirming the responsible team, consider pharmacist review and
+communication with the verified prescriber or treating clinician. Discuss
+support options against the patient's documented needs, preferences, and local
+resources. Medication changes require qualified clinical assessment and
+authorization; the agent must not recommend automatic substitutions, dose
+changes, deprescribing, or drug-class-based specialty assignments.
 
-### 4.2 Antihypertensives
-Per 2017 ACC/AHA HTN Guideline — see `Hypertension_Management_Guidelines.md`:
-- Verify home BP monitoring is in use
-- Consolidate to single-pill combination if ≥ 2 agents
-- If PDC < 0.50 across all antihypertensives → escalate to CCM enrollment
+Document the agreed action, accepting role, completion evidence, and unresolved
+items. A proposed handoff is not an accepted assignment or completed service.
 
-### 4.3 Diabetes
-Per ADA *Standards of Care 2025* (*Diabetes Care* 2025;48(Suppl 1)) — see `Diabetes_Type2_Management.md`:
-- Verify glucose monitoring frequency
-- For Metformin non-adherence → assess GI tolerance, switch to ER formulation
-- For insulin non-adherence → assess injection technique, cost, hypoglycemia fear
+Support: [AHRQ MATCH, Medication Reconciliation Appendix](https://www.ahrq.gov/patient-safety/settings/hospital/match/appendix/app-7.html),
+discrepancy resolution and communication;
+[CMS Medication Therapy Management](https://www.cms.gov/medicare/coverage/prescription-drug-coverage-contracting/medication-therapy-management),
+pharmacist/physician cooperation and care-management coordination.
 
-### 4.4 Mental Health
-Per APA *Practice Guidelines for the Treatment of Patients With Major Depressive Disorder, 3rd Edition*:
-- Antidepressant non-adherence in first 90 days drives HEDIS AMM failure
-- Assess perceived efficacy, side effects (sexual, weight, sedation), stigma
-- Coordinate with behavioral health provider — do not adjust dose without psychiatry input for bipolar/psychotic patients
+## 5. Program applicability and human approval
 
-## 5. Hand-Off to CCM / PCM / TCM
+General medication review is not synonymous with Medicare Part D MTM enrollment.
+CMS Part D MTM programs have defined requirements and sponsor-approved designs.
+Check the applicable program year, eligibility, benefits, consent, service
+requirements, and local approval separately. Low PDC, a medication count, or a
+medication class alone does not establish MTM, CCM, PCM, or TCM eligibility.
 
-After CMR:
+This reference supplies no automatic deadline, enrollment trigger, billing code,
+specialty referral, or claim of improved Star Ratings or avoided readmissions.
+Use the current official specifications and qualified local reviewers for those
+decisions.
 
-| Patient Profile | Next Program |
-|-----------------|-------------|
-| ≥ 2 chronic conditions, ongoing complexity | **CCM** — see `Chronic_Care_Management_Program.md` |
-| 1 complex chronic condition | **PCM** — see `Chronic_Care_Management_Program.md` §5 |
-| Recent inpatient/SNF discharge (< 30 days) | **TCM** — see `Transitional_Care_Management_Program.md` |
-| Stable, education-only | Annual MTM follow-up |
+## 6. Closed-loop documentation
 
-## 6. Quality Measure Tie-In
-
-- HEDIS *Medication Adherence for Hypertension / Cholesterol / Diabetes* (MAH-A, MAC-A, MAD-A) — PDC ≥ 0.80
-- HEDIS *Annual Monitoring for Patients on Persistent Medications (MPM)*
-- CMS Star Rating *Medication Adherence* triple-weighted measures (D08, D09, D10)
-- PQA *Proportion of Days Covered* family
-
-A successful MTM episode that lifts a Non-Adherent patient to PDC ≥ 0.80 directly improves all four measure families.
-
-## 7. References
-
-1. Centers for Medicare & Medicaid Services. *2025 Medicare Part D Medication Therapy Management Program Standards*. CMS, 2024.
-2. American Pharmacists Association, National Association of Chain Drug Stores Foundation. *Medication Therapy Management in Pharmacy Practice: Core Elements of an MTM Service Model, Version 3.0*. APhA/NACDS Foundation, 2008.
-3. Brown MT, Bussell JK. Medication adherence: WHO cares? *Mayo Clin Proc*. 2011;86(4):304-314.
-4. Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. *Circulation*. 2022;145(18):e895-e1032.
+Follow `Medication_Adherence_Review_Workflow.md` for the demo worklist contract:
+proposed review, accepted ownership, documented outreach, agreed follow-up, and
+review closure with evidence. Closure means the review was documented, not that
+adherence improved or an adverse outcome was prevented.

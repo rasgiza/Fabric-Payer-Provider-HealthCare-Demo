@@ -3,7 +3,8 @@
 **ICD-10:** I50.9 — Heart failure, unspecified  
 **Effective Date:** January 1, 2025  
 **Review Cycle:** Annual  
-**Approved By:** Chief Medical Officer, Lakeside Health System  
+**Status:** Synthetic demo reference; not approved clinical policy
+**Clinical approval:** Not obtained; disease-specific content requires local review
 **Applicable Facilities:** FAC001 (Lakeside Main Hospital), FAC002 (Lakeside Heart Center), FAC005 (Lakeside Community Clinic)
 
 ---
@@ -133,7 +134,7 @@ GDMT recommendations follow the **2022 AHA/ACC/HFSA Guideline** (Heidenreich et 
 
 Per CMS HRRP (42 CFR 412.150-154; ACA Section 3025) and NCQA HEDIS MY 2025:
 - **30-day readmission rate target:** < 15% (CMS national average for HF: 21.9% per CMS Hospital Compare). Hospitals exceeding this face up to **3% Medicare payment reduction**.
-- **Medication adherence (PDC):** ≥ 80% for ACE/ARB, Beta Blocker — per NCQA HEDIS Medication Adherence measures (triple-weighted in CMS Star Ratings)
+- **Medication coverage:** Demo PDC is descriptive; verify the applicable formal measure separately.
 - **7-day follow-up rate:** ≥ 85% — per CMS Transitional Care Management (TCM) codes 99495/99496
 - **Average length of stay:** ≤ 5 days
 - **Mortality rate:** Track and benchmark against national averages per CMS Hospital Compare
@@ -149,49 +150,25 @@ Per CMS HRRP (42 CFR 412.150-154; ACA Section 3025) and NCQA HEDIS MY 2025:
 | Medicare Part B (PAY007) | Cardiac rehab referral | Standard process |
 | Medicaid Michigan (PAY008) | Most medications on formulary | Step therapy may apply |
 
-## 10. Clinical Consequences of Medication Non-Adherence in CHF Patients
+## 10. Medication Coverage Review in a Verified Heart-Failure Context
 
-Per the **2022 AHA/ACC/HFSA Guideline** (Heidenreich et al., *Circulation* 2022;145:e895-e1032) and **CMS HRRP** (42 CFR 412.150-154), medication non-adherence in CHF patients leads to specific, measurable clinical deterioration. Care managers and providers MUST monitor for these consequences and escalate per the readmission prevention protocol.
+This section is synthetic review guidance, not an approved clinical pathway.
+Confirm heart failure, active medicines, symptoms, and the actual care plan
+before applying disease-specific material. A medication class or historical PDC
+does not diagnose heart failure, predict weight gain, establish current volume
+status, or identify a required specialist or deadline.
 
-### 10.1 Non-Adherence Consequence Map by Drug Class
+Consider reconciling medicines and refill history, documenting patient-reported
+barriers, and coordinating with the verified care team. Support:
+[AHRQ MATCH](https://www.ahrq.gov/patient-safety/settings/hospital/match/appendix/app-7.html).
+Use `Medication_Adherence_Review_Workflow.md` for accepted ownership and
+documented follow-up.
 
-| Drug Class | Medication | Non-Adherence Consequence | Clinical Sign | Timeframe | Escalation Required |
-|---|---|---|---|---|---|
-| **Loop Diuretic** | Furosemide 40 MG | **Fluid retention and rapid weight gain** (2-5 lbs in 24-72 hours) | Peripheral edema, dyspnea, elevated JVP, pulmonary congestion | 24-72 hours | **Cardiology notification within 24 hours**; home health visit per CMS TCM 99495/99496 |
-| **ACE Inhibitor** | Lisinopril 10 MG | Worsening cardiac remodeling, increased afterload, fluid retention, **gradual weight gain** (1-3 lbs/week) | Rising blood pressure, increased dyspnea on exertion | 1-2 weeks | Cardiology follow-up within 7 days |
-| **Beta Blocker** | Metoprolol Succinate 50 MG | Increased heart rate, arrhythmia risk, **rebound tachycardia and weight fluctuation** | Palpitations, exercise intolerance, anxiety | 48-72 hours (rebound) | **Do NOT abruptly discontinue**; cardiology consult for tapering |
-| **ARB** | Losartan 50 MG | Same as ACE Inhibitor — worsening cardiac output, fluid retention, **weight gain** | Edema, elevated BNP | 1-2 weeks | Primary care or cardiology within 7 days |
-| **Statin** | Atorvastatin 20 MG | Accelerated atherosclerosis, increased cardiovascular events | No immediate symptoms; long-term LDL elevation | Weeks to months | Review at next visit; reinforce education |
-| **Anticoagulant** | Warfarin 5 MG | Thromboembolic events (stroke, DVT, PE) in patients with A-fib | INR subtherapeutic (<2.0) | 3-5 days | **Immediate** anticoagulation clinic notification |
-
-### 10.2 Weight Gain as a Clinical Red Flag in CHF
-
-Per the **2022 AHA/ACC/HFSA Guideline** (Heidenreich et al., *Circulation* 2022;145:e895-e1032, Section 7.3.2 — Self-Care):
-
-- **Daily weight monitoring is MANDATORY** for all CHF patients
-- **Weight gain > 2 lbs in 24 hours** or **> 5 lbs in 1 week** = contact care team immediately
-- The primary cause of rapid weight gain in CHF is **missed diuretic doses** (Furosemide non-adherence)
-- Secondary contributors: high sodium intake, ACE/ARB non-adherence leading to fluid retention
-- A CHF patient with PDC < 0.60 for Loop Diuretics is at **HIGH RISK for acute decompensation** requiring ED visit or readmission
-
-**Clinical Action Protocol for Weight Gain in CHF Patients:**
-1. **Identify non-adherent medications** — Check PDC scores for Loop Diuretic, ACE/ARB, Beta Blocker
-2. **Notify Cardiology provider** — The patient's cardiologist (not ER, not primary care) should adjust diuretic dosing
-3. **Schedule home health visit within 24 hours** — Per CMS Transitional Care Management (CPT 99495/99496)
-4. **Medication therapy management (MTM)** — Pharmacist-led review per NCQA HEDIS MY 2025 to identify adherence barriers
-5. **Assess social determinants** — Transportation, cost, health literacy may drive non-adherence (per ACA Section 3025, CMS Health Equity requirements)
-
-### 10.3 Provider Routing for Non-Adherence Escalation
-
-| Non-Adherent Drug Class | Responsible Specialty | Action |
-|---|---|---|
-| Loop Diuretic (Furosemide) | **Cardiology** | Adjust diuretic dose, assess volume status, schedule within 24h |
-| ACE Inhibitor / ARB | **Cardiology** or **Internal Medicine** | Reassess dosing, check renal function, schedule within 7 days |
-| Beta Blocker (Metoprolol) | **Cardiology** | NEVER abruptly stop — taper plan required, consult within 48h |
-| SSRI (Sertraline) | **Psychiatry** | Mood destabilization, non-compliance cascade — schedule within 7 days |
-| Benzodiazepine (Lorazepam) | **Psychiatry** | Withdrawal risk — taper plan required, consult within 48h |
-| Insulin / Biguanide | **Endocrinology** or **Internal Medicine** | HbA1c deterioration, metabolic weight gain — schedule within 14 days |
-| Thyroid Hormone (Levothyroxine) | **Endocrinology** | Hypothyroid weight gain (2-5 lbs/month), fatigue, cold intolerance — schedule within 14 days |
+Actual symptoms require qualified assessment through the approved local
+escalation pathway. The agent cannot assign urgency, change diuretic doses,
+mandate specialty appointments, or attribute symptoms to missed medication.
+This reference supplies no medication-class consequence timeline or predicted
+readmission/financial effect.
 
 ## 11. Documentation Requirements
 

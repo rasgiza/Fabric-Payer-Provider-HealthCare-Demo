@@ -4,6 +4,8 @@
 **Applicable Facilities:** FAC001 (Lakeside Main Hospital), FAC006 (Lakeside Children's Hospital), FAC008 (Lakeside South Campus)  
 **Effective:** FY 2025 (October 2024 — September 2025)  
 **Maximum Penalty:** 3% of Medicare base DRG payments
+**Status:** Synthetic demo reference; not approved clinical or financial policy
+**Interpretation limit:** Historical examples are not calibrated patient predictions or achieved demo outcomes.
 
 ---
 
@@ -51,7 +53,7 @@ Risk factors below are based on published literature including Krumholz HM et al
 | Risk Factor | Data Source | Odds Ratio |
 |------------|-------------|-----------|
 | Prior admission within 6 months | fact_encounter | 2.8x |
-| Medication non-adherence (PDC < 60%) | fact_prescription + dim_medication | 2.5x |
+| Recorded medication coverage concern | fact_prescription + dim_medication | No calibrated individual-risk multiplier supplied |
 | EF < 30% (HFrEF) | dim_diagnosis | 2.2x |
 | CKD comorbidity (N18.3) | dim_diagnosis | 1.9x |
 | Diabetes comorbidity (E11.9) | dim_diagnosis | 1.7x |

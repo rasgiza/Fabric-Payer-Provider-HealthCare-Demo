@@ -68,6 +68,56 @@ def _validate_search_connection(connection: Any) -> None:
         )
 
 
+def _search_index_resource(
+    project: AIProjectClient,
+    connection: Any,
+    index_name: str,
+    asset_id: str | None,
+) -> dict[str, str]:
+    if not asset_id:
+        return {
+            "project_connection_id": connection.id,
+            "index_name": index_name,
+        }
+
+    name, separator, version = asset_id.partition("/versions/")
+    if not separator or not name or not version or "/" in version:
+        raise ValueError("Search index asset ID must be '<name>/versions/<version>'.")
+    try:
+        asset = project.indexes.get(name=name, version=version)
+    except ResourceNotFoundError as exc:
+        raise ValueError(f"Search index asset '{asset_id}' was not found.") from exc
+    if asset.connection_name != connection.name or asset.index_name != index_name:
+        raise ValueError(
+            f"Search index asset '{asset_id}' does not match the configured "
+            "Search connection and index."
+        )
+    mapping = asset.field_mapping
+    if not mapping or not mapping.content_fields or not mapping.url_field or not mapping.title_field:
+        raise ValueError(
+            f"Search index asset '{asset_id}' needs content, URL, and title field mappings."
+        )
+    return {"index_asset_id": asset_id}
+
+
+def _knowledge_base_tool(connection: Any) -> dict[str, Any]:
+    target = str(connection.target or "")
+    if (_connection_metadata(connection).get("type") != "knowledgeBase_MCP"
+            or "/knowledgebases/" not in target.lower()
+            or not target.split("?")[0].endswith("/mcp")):
+        raise ValueError(
+            f"Connection '{connection.name}' is not a knowledge-base MCP endpoint."
+        )
+    return {
+        "type": "mcp",
+        "server_label": "HealthcareKnowledge",
+        "server_url": target,
+        "project_connection_id": connection.id,
+        "allowed_tools": {"tool_names": ["knowledge_base_retrieve"]},
+        "require_approval": "never",
+    }
+
+
 def _resolve_connection(
     project: AIProjectClient,
     *,
@@ -152,9 +202,19 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--search-index-name",
         default=os.getenv(
-            "AZURE_AI_SEARCH_INDEX_NAME", "healthcare-onelake-ks-index"
+            "AZURE_AI_SEARCH_INDEX_NAME", "healthcare-onelake-ks-v3-index"
         ),
         help="Azure AI Search index name.",
+    )
+    parser.add_argument(
+        "--search-index-asset-id",
+        default=os.getenv("AZURE_AI_SEARCH_INDEX_ASSET_ID"),
+        help="Existing mapped project index asset: <name>/versions/<version>.",
+    )
+    parser.add_argument(
+        "--knowledge-base-connection-name",
+        default=os.getenv("KNOWLEDGE_BASE_MCP_CONNECTION_NAME"),
+        help="Existing source-preserving knowledge-base MCP connection, instead of native Search.",
     )
     parser.add_argument(
         "--instructions",
@@ -233,20 +293,30 @@ def main() -> None:
         search_index_name = _required(
             args.search_index_name, "AZURE_AI_SEARCH_INDEX_NAME"
         )
+        if args.knowledge_base_connection_name:
+            knowledge_connection = _resolve_connection(
+                project, connection_name=args.knowledge_base_connection_name,
+                connection_id=None, kind="Knowledge base",
+            )
+            knowledge_tool = _knowledge_base_tool(knowledge_connection)
+        else:
+            if "knowledge_base_retrieve" in instructions:
+                raise ValueError(
+                    "These instructions require a knowledge-base MCP connection. "
+                    "Set KNOWLEDGE_BASE_MCP_CONNECTION_NAME or pass "
+                    "--knowledge-base-connection-name."
+                )
+            search_resource = _search_index_resource(
+                project, search_connection, search_index_name, args.search_index_asset_id
+            )
+            knowledge_tool = {
+                "type": "azure_ai_search",
+                "azure_ai_search": {"indexes": [search_resource]},
+            }
 
         tools: list[object] = [
             {"type": "web_search_preview"},
-            {
-                "type": "azure_ai_search",
-                "azure_ai_search": {
-                    "indexes": [
-                        {
-                            "project_connection_id": search_connection.id,
-                            "index_name": search_index_name,
-                        }
-                    ]
-                },
-            },
+            knowledge_tool,
             FabricIQPreviewTool(
                 project_connection_id=fabric_iq_connection.id,
                 require_approval="never",
@@ -264,6 +334,8 @@ def main() -> None:
         print(f"Model: {args.model}")
         print(f"Fabric IQ: {fabric_iq_connection.name} -> {fabric_iq_connection.target}")
         print(f"Azure AI Search: {search_connection.name} -> {search_index_name}")
+        if args.search_index_asset_id:
+            print(f"Search citation mapping: {args.search_index_asset_id}")
         print(f"Instructions: {len(instructions)} characters")
         print(f"Tools: {', '.join(tool_types)}")
 
